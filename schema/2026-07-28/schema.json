@@ -3745,7 +3745,7 @@
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/MetaObject",
-                    "description": "Optional metadata about the tool result. Clients SHOULD preserve this field when\nincluding tool results in subsequent sampling requests to enable caching optimizations."
+                    "description": "Optional metadata about the tool result. Servers SHOULD preserve this field when\nincluding tool results in subsequent sampling requests to enable caching optimizations."
                 },
                 "content": {
                     "description": "The unstructured result content of the tool use.\n\nThis has the same format as {@link CallToolResult.content} and can include text, images,\naudio, resource links, and embedded resources.",
@@ -3782,7 +3782,7 @@
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/MetaObject",
-                    "description": "Optional metadata about the tool use. Clients SHOULD preserve this field when\nincluding tool uses in subsequent sampling requests to enable caching optimizations."
+                    "description": "Optional metadata about the tool use. Servers SHOULD preserve this field when\nincluding tool uses in subsequent sampling requests to enable caching optimizations."
                 },
                 "id": {
                     "description": "A unique identifier for this tool use.\n\nThis ID is used to match tool results to their corresponding tool uses.",

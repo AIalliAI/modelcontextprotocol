@@ -2438,7 +2438,7 @@ export interface ToolUseContent {
   input: { [key: string]: unknown };
 
   /**
-   * Optional metadata about the tool use. Clients SHOULD preserve this field when
+   * Optional metadata about the tool use. Servers SHOULD preserve this field when
    * including tool uses in subsequent sampling requests to enable caching optimizations.
    */
   _meta?: MetaObject;
@@ -2491,7 +2491,7 @@ export interface ToolResultContent {
   isError?: boolean;
 
   /**
-   * Optional metadata about the tool result. Clients SHOULD preserve this field when
+   * Optional metadata about the tool result. Servers SHOULD preserve this field when
    * including tool results in subsequent sampling requests to enable caching optimizations.
    */
   _meta?: MetaObject;
