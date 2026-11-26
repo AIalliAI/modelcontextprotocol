@@ -101,6 +101,7 @@ can use to determine how to parse and handle the `result` object.
 ```
 
 - Error responses **MUST** include the same ID as the request they correspond to (except in error cases where the ID could not be read due to a malformed request).
+- Unlike base JSON-RPC, which requires a `null` ID when the request ID could not be read, MCP error responses omit the ID in that case. The [Streamable HTTP](/specification/2026-07-28/basic/transports/streamable-http) transport also permits an error response without an ID as the body of an HTTP error response, when the server rejects an invalid `Origin` header or a notification it cannot accept.
 - Error responses **MUST** include an `error` field with a `code` and `message`.
 - Error codes **MUST** be integers.
 - Error responses **MAY** include a `data` member with additional information of any type, such
