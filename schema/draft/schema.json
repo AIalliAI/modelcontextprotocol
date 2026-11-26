@@ -264,7 +264,7 @@
             "type": "object"
         },
         "CancelledNotification": {
-            "description": "This notification is sent by the client to indicate that it is cancelling a request it previously issued.\n\nOn stdio, the server also sends this notification, solely to terminate a {@link SubscriptionsListenRequestsubscriptions/listen} stream: it references the ID of the `subscriptions/listen` request that opened the stream. Servers MUST NOT use this notification to cancel any other request.\n\nThe request SHOULD still be in-flight, but due to communication latency, it is always possible that this notification MAY arrive after the request has already finished.\n\nThis notification indicates that the result will be unused, so any associated processing SHOULD cease.",
+            "description": "This notification is sent by the client to indicate that it is cancelling a request it previously issued.\n\nServers do not send this notification. A server that ends a {@link SubscriptionsListenRequestsubscriptions/listen} stream on its own initiative SHOULD send a {@link SubscriptionsListenResult} instead.\n\nThe request SHOULD still be in-flight, but due to communication latency, it is always possible that this notification MAY arrive after the request has already finished.\n\nThis notification indicates that the result will be unused, so any associated processing SHOULD cease.",
             "properties": {
                 "jsonrpc": {
                     "const": "2.0",
@@ -357,7 +357,7 @@
             "type": "object"
         },
         "ClientNotification": {
-            "description": "This notification is sent by the client to indicate that it is cancelling a request it previously issued.\n\nOn stdio, the server also sends this notification, solely to terminate a {@link SubscriptionsListenRequestsubscriptions/listen} stream: it references the ID of the `subscriptions/listen` request that opened the stream. Servers MUST NOT use this notification to cancel any other request.\n\nThe request SHOULD still be in-flight, but due to communication latency, it is always possible that this notification MAY arrive after the request has already finished.\n\nThis notification indicates that the result will be unused, so any associated processing SHOULD cease.",
+            "description": "This notification is sent by the client to indicate that it is cancelling a request it previously issued.\n\nServers do not send this notification. A server that ends a {@link SubscriptionsListenRequestsubscriptions/listen} stream on its own initiative SHOULD send a {@link SubscriptionsListenResult} instead.\n\nThe request SHOULD still be in-flight, but due to communication latency, it is always possible that this notification MAY arrive after the request has already finished.\n\nThis notification indicates that the result will be unused, so any associated processing SHOULD cease.",
             "properties": {
                 "jsonrpc": {
                     "const": "2.0",
