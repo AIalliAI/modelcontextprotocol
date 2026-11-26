@@ -76,7 +76,7 @@ request to the MCP endpoint.
 2. The client **MUST** include an `Accept` header listing both
    `application/json` and `text/event-stream` as supported content types.
 3. The client **MUST** include the [request metadata headers](#request-metadata)
-   on each POST request.
+   on each POST whose body is a JSON-RPC _request_.
 4. The body of the HTTP POST **MUST** be a single JSON-RPC _request_ or
    _notification_. The client **MUST NOT** send JSON-RPC _responses_.
 5. If the body is a JSON-RPC _notification_:
@@ -249,8 +249,8 @@ tooling) can route and inspect requests without parsing the body.
 
 ### Protocol Version Header
 
-Every POST request to the MCP endpoint **MUST** include an
-`MCP-Protocol-Version` header.
+Every POST to the MCP endpoint whose body is a JSON-RPC _request_ **MUST**
+include an `MCP-Protocol-Version` header.
 
 For example: `MCP-Protocol-Version: 2026-07-28`
 
