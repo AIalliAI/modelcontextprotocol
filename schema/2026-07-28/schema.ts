@@ -367,7 +367,6 @@ export interface MethodNotFoundError extends Error {
  * - **Prompts**: Unknown prompt name or missing required arguments
  * - **Pagination**: Invalid or expired cursor values
  * - **Logging** (deprecated): Invalid log level
- * - **Elicitation**: Server requests an elicitation mode not declared in client capabilities
  * - **Sampling** (deprecated): Missing tool result or tool results mixed with other content
  *
  * @see {@link https://www.jsonrpc.org/specification#error_object | JSON-RPC 2.0 Error Object}
@@ -2155,12 +2154,12 @@ export interface CreateMessageRequestParams {
   metadata?: JSONObject;
   /**
    * Tools that the model may use during generation.
-   * The client MUST return an error if this field is provided but {@link ClientCapabilities.sampling.tools} is not declared.
+   * Servers MUST NOT provide this field unless the client declares {@link ClientCapabilities.sampling.tools}.
    */
   tools?: Tool[];
   /**
    * Controls how the model uses tools.
-   * The client MUST return an error if this field is provided but {@link ClientCapabilities.sampling.tools} is not declared.
+   * Servers MUST NOT provide this field unless the client declares {@link ClientCapabilities.sampling.tools}.
    * Default is `{ mode: "auto" }`.
    */
   toolChoice?: ToolChoice;
