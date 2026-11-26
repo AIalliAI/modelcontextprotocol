@@ -24,6 +24,6 @@ jobs:
         run: |
           npm run check:schema:json
           npm run check:docs:format
-      - run: npx --no-install tsx --test scripts/check-mdx-comments.test.ts
+      - run: npx --no-install tsx --test scripts/check-mdx-comments.test.ts scripts/doc-links.test.ts
       - run: npm run generate
       - run: npm run check

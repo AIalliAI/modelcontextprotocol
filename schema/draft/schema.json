@@ -205,7 +205,7 @@
             "type": "object"
         },
         "CallToolResult": {
-            "description": "The result returned by the server for a {@link CallToolRequesttools/call} request.",
+            "description": "The result returned by the server for a {@link CallToolRequest | tools/call} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/ResultMetaObject"
@@ -236,7 +236,7 @@
             "type": "object"
         },
         "CallToolResultResponse": {
-            "description": "A successful response from the server for a {@link CallToolRequesttools/call} request.",
+            "description": "A successful response from the server for a {@link CallToolRequest | tools/call} request.",
             "properties": {
                 "id": {
                     "$ref": "#/$defs/RequestId"
@@ -264,7 +264,7 @@
             "type": "object"
         },
         "CancelledNotification": {
-            "description": "This notification is sent by the client to indicate that it is cancelling a request it previously issued.\n\nOn stdio, the server also sends this notification, solely to terminate a {@link SubscriptionsListenRequestsubscriptions/listen} stream: it references the ID of the `subscriptions/listen` request that opened the stream. Servers MUST NOT use this notification to cancel any other request.\n\nThe request SHOULD still be in-flight, but due to communication latency, it is always possible that this notification MAY arrive after the request has already finished.\n\nThis notification indicates that the result will be unused, so any associated processing SHOULD cease.",
+            "description": "This notification is sent by the client to indicate that it is cancelling a request it previously issued.\n\nOn stdio, the server also sends this notification, solely to terminate a {@link SubscriptionsListenRequest | subscriptions/listen} stream: it references the ID of the `subscriptions/listen` request that opened the stream. Servers MUST NOT use this notification to cancel any other request.\n\nThe request SHOULD still be in-flight, but due to communication latency, it is always possible that this notification MAY arrive after the request has already finished.\n\nThis notification indicates that the result will be unused, so any associated processing SHOULD cease.",
             "properties": {
                 "jsonrpc": {
                     "const": "2.0",
@@ -331,7 +331,7 @@
                     "additionalProperties": {
                         "$ref": "#/$defs/JSONObject"
                     },
-                    "description": "Optional MCP extensions that the client supports. Keys are extension identifiers\n(e.g., \"io.modelcontextprotocol/oauth-client-credentials\"), and values are\nper-extension settings objects. An empty object indicates support with no settings.\n\nKeys MUST follow the {@link MetaObject`_meta` key naming rules}, with a\nmandatory prefix.",
+                    "description": "Optional MCP extensions that the client supports. Keys are extension identifiers\n(e.g., \"io.modelcontextprotocol/oauth-client-credentials\"), and values are\nper-extension settings objects. An empty object indicates support with no settings.\n\nKeys MUST follow the {@link MetaObject | `_meta` key naming rules}, with a\nmandatory prefix.",
                     "type": "object"
                 },
                 "roots": {
@@ -357,7 +357,7 @@
             "type": "object"
         },
         "ClientNotification": {
-            "description": "This notification is sent by the client to indicate that it is cancelling a request it previously issued.\n\nOn stdio, the server also sends this notification, solely to terminate a {@link SubscriptionsListenRequestsubscriptions/listen} stream: it references the ID of the `subscriptions/listen` request that opened the stream. Servers MUST NOT use this notification to cancel any other request.\n\nThe request SHOULD still be in-flight, but due to communication latency, it is always possible that this notification MAY arrive after the request has already finished.\n\nThis notification indicates that the result will be unused, so any associated processing SHOULD cease.",
+            "description": "This notification is sent by the client to indicate that it is cancelling a request it previously issued.\n\nOn stdio, the server also sends this notification, solely to terminate a {@link SubscriptionsListenRequest | subscriptions/listen} stream: it references the ID of the `subscriptions/listen` request that opened the stream. Servers MUST NOT use this notification to cancel any other request.\n\nThe request SHOULD still be in-flight, but due to communication latency, it is always possible that this notification MAY arrive after the request has already finished.\n\nThis notification indicates that the result will be unused, so any associated processing SHOULD cease.",
             "properties": {
                 "jsonrpc": {
                     "const": "2.0",
@@ -498,7 +498,7 @@
             "type": "object"
         },
         "CompleteResult": {
-            "description": "The result returned by the server for a {@link CompleteRequestcompletion/complete} request.",
+            "description": "The result returned by the server for a {@link CompleteRequest | completion/complete} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/ResultMetaObject"
@@ -539,7 +539,7 @@
             "type": "object"
         },
         "CompleteResultResponse": {
-            "description": "A successful response from the server for a {@link CompleteRequestcompletion/complete} request.",
+            "description": "A successful response from the server for a {@link CompleteRequest | completion/complete} request.",
             "properties": {
                 "id": {
                     "$ref": "#/$defs/RequestId"
@@ -660,7 +660,7 @@
             "type": "object"
         },
         "CreateMessageResult": {
-            "description": "The result returned by the client for a {@link CreateMessageRequestsampling/createMessage} request.\nThe client should inform the user before returning the sampled message, to allow them\nto inspect the response (human in the loop) and decide whether to allow the server to see it.",
+            "description": "The result returned by the client for a {@link CreateMessageRequest | sampling/createMessage} request.\nThe client should inform the user before returning the sampled message, to allow them\nto inspect the response (human in the loop) and decide whether to allow the server to see it.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/MetaObject"
@@ -740,7 +740,7 @@
             "type": "object"
         },
         "DiscoverResult": {
-            "description": "The result returned by the server for a {@link DiscoverRequestserver/discover} request.",
+            "description": "The result returned by the server for a {@link DiscoverRequest | server/discover} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/ResultMetaObject"
@@ -788,7 +788,7 @@
             "type": "object"
         },
         "DiscoverResultResponse": {
-            "description": "A successful response from the server for a {@link DiscoverRequestserver/discover} request.",
+            "description": "A successful response from the server for a {@link DiscoverRequest | server/discover} request.",
             "properties": {
                 "id": {
                     "$ref": "#/$defs/RequestId"
@@ -916,7 +916,7 @@
             "type": "object"
         },
         "ElicitResult": {
-            "description": "The result returned by the client for an {@link ElicitRequestelicitation/create} request.",
+            "description": "The result returned by the client for an {@link ElicitRequest| elicitation/create} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/MetaObject"
@@ -1088,7 +1088,7 @@
             "type": "object"
         },
         "GetPromptResult": {
-            "description": "The result returned by the server for a {@link GetPromptRequestprompts/get} request.",
+            "description": "The result returned by the server for a {@link GetPromptRequest | prompts/get} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/ResultMetaObject"
@@ -1115,7 +1115,7 @@
             "type": "object"
         },
         "GetPromptResultResponse": {
-            "description": "A successful response from the server for a {@link GetPromptRequestprompts/get} request.",
+            "description": "A successful response from the server for a {@link GetPromptRequest | prompts/get} request.",
             "properties": {
                 "id": {
                     "$ref": "#/$defs/RequestId"
@@ -1648,7 +1648,7 @@
             "type": "object"
         },
         "ListPromptsResult": {
-            "description": "The result returned by the server for a {@link ListPromptsRequestprompts/list} request.",
+            "description": "The result returned by the server for a {@link ListPromptsRequest | prompts/list} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/ResultMetaObject"
@@ -1690,7 +1690,7 @@
             "type": "object"
         },
         "ListPromptsResultResponse": {
-            "description": "A successful response from the server for a {@link ListPromptsRequestprompts/list} request.",
+            "description": "A successful response from the server for a {@link ListPromptsRequest | prompts/list} request.",
             "properties": {
                 "id": {
                     "$ref": "#/$defs/RequestId"
@@ -1737,7 +1737,7 @@
             "type": "object"
         },
         "ListResourceTemplatesResult": {
-            "description": "The result returned by the server for a {@link ListResourceTemplatesRequestresources/templates/list} request.",
+            "description": "The result returned by the server for a {@link ListResourceTemplatesRequest | resources/templates/list} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/ResultMetaObject"
@@ -1779,7 +1779,7 @@
             "type": "object"
         },
         "ListResourceTemplatesResultResponse": {
-            "description": "A successful response from the server for a {@link ListResourceTemplatesRequestresources/templates/list} request.",
+            "description": "A successful response from the server for a {@link ListResourceTemplatesRequest | resources/templates/list} request.",
             "properties": {
                 "id": {
                     "$ref": "#/$defs/RequestId"
@@ -1826,7 +1826,7 @@
             "type": "object"
         },
         "ListResourcesResult": {
-            "description": "The result returned by the server for a {@link ListResourcesRequestresources/list} request.",
+            "description": "The result returned by the server for a {@link ListResourcesRequest | resources/list} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/ResultMetaObject"
@@ -1868,7 +1868,7 @@
             "type": "object"
         },
         "ListResourcesResultResponse": {
-            "description": "A successful response from the server for a {@link ListResourcesRequestresources/list} request.",
+            "description": "A successful response from the server for a {@link ListResourcesRequest | resources/list} request.",
             "properties": {
                 "id": {
                     "$ref": "#/$defs/RequestId"
@@ -1910,7 +1910,7 @@
             "type": "object"
         },
         "ListRootsResult": {
-            "description": "The result returned by the client for a {@link ListRootsRequestroots/list} request.\nThis result contains an array of {@link Root} objects, each representing a root directory\nor file that the server can operate on.",
+            "description": "The result returned by the client for a {@link ListRootsRequest | roots/list} request.\nThis result contains an array of {@link Root} objects, each representing a root directory\nor file that the server can operate on.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/MetaObject"
@@ -1954,7 +1954,7 @@
             "type": "object"
         },
         "ListToolsResult": {
-            "description": "The result returned by the server for a {@link ListToolsRequesttools/list} request.",
+            "description": "The result returned by the server for a {@link ListToolsRequest | tools/list} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/ResultMetaObject"
@@ -1996,7 +1996,7 @@
             "type": "object"
         },
         "ListToolsResultResponse": {
-            "description": "A successful response from the server for a {@link ListToolsRequesttools/list} request.",
+            "description": "A successful response from the server for a {@link ListToolsRequest | tools/list} request.",
             "properties": {
                 "id": {
                     "$ref": "#/$defs/RequestId"
@@ -2222,7 +2222,7 @@
             "properties": {
                 "io.modelcontextprotocol/subscriptionId": {
                     "$ref": "#/$defs/RequestId",
-                    "description": "Identifies the subscription stream a notification was delivered on. The\nserver MUST include this key on every notification delivered via a\n{@link SubscriptionsListenRequestsubscriptions/listen} stream, so the\nclient can correlate the notification with the originating subscription.\nThe key is absent on notifications not delivered via a subscription\nstream (e.g. progress notifications for an in-flight request), which is\nwhy it is optional here.\n\nThe value is the JSON-RPC ID of the `subscriptions/listen` request that\nopened the stream."
+                    "description": "Identifies the subscription stream a notification was delivered on. The\nserver MUST include this key on every notification delivered via a\n{@link SubscriptionsListenRequest | subscriptions/listen} stream, so the\nclient can correlate the notification with the originating subscription.\nThe key is absent on notifications not delivered via a subscription\nstream (e.g. progress notifications for an in-flight request), which is\nwhy it is optional here.\n\nThe value is the JSON-RPC ID of the `subscriptions/listen` request that\nopened the stream."
                 }
             },
             "type": "object"
@@ -2399,7 +2399,7 @@
             "type": "object"
         },
         "ProgressNotificationParams": {
-            "description": "Parameters for a {@link ProgressNotificationnotifications/progress} notification.",
+            "description": "Parameters for a {@link ProgressNotification | notifications/progress} notification.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/NotificationMetaObject"
@@ -2498,7 +2498,7 @@
             "type": "object"
         },
         "PromptListChangedNotification": {
-            "description": "An optional notification from the server to the client, informing it that the list of prompts it offers has changed. This is only delivered on a {@link SubscriptionsListenRequestsubscriptions/listen} stream when the client requested it via the `promptsListChanged` filter field.",
+            "description": "An optional notification from the server to the client, informing it that the list of prompts it offers has changed. This is only delivered on a {@link SubscriptionsListenRequest | subscriptions/listen} stream when the client requested it via the `promptsListChanged` filter field.",
             "properties": {
                 "jsonrpc": {
                     "const": "2.0",
@@ -2607,7 +2607,7 @@
             "type": "object"
         },
         "ReadResourceResult": {
-            "description": "The result returned by the server for a {@link ReadResourceRequestresources/read} request.",
+            "description": "The result returned by the server for a {@link ReadResourceRequest | resources/read} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/ResultMetaObject"
@@ -2652,7 +2652,7 @@
             "type": "object"
         },
         "ReadResourceResultResponse": {
-            "description": "A successful response from the server for a {@link ReadResourceRequestresources/read} request.",
+            "description": "A successful response from the server for a {@link ReadResourceRequest | resources/read} request.",
             "properties": {
                 "id": {
                     "$ref": "#/$defs/RequestId"
@@ -2714,7 +2714,7 @@
                 },
                 "io.modelcontextprotocol/logLevel": {
                     "$ref": "#/$defs/LoggingLevel",
-                    "description": "The desired log level for this request. Optional.\n\nIf absent, the server MUST NOT send any {@link LoggingMessageNotificationnotifications/message}\nnotifications for this request. The client opts in to log messages by\nexplicitly setting a level. Replaces the former `logging/setLevel` RPC."
+                    "description": "The desired log level for this request. Optional.\n\nIf absent, the server MUST NOT send any {@link LoggingMessageNotification | notifications/message}\nnotifications for this request. The client opts in to log messages by\nexplicitly setting a level. Replaces the former `logging/setLevel` RPC."
                 },
                 "io.modelcontextprotocol/protocolVersion": {
                     "description": "The MCP Protocol Version being used for this request. Required.\n\nFor the HTTP transport, this value MUST match the `MCP-Protocol-Version`\nheader; otherwise the server MUST return a `400 Bad Request`. If the\nserver does not support the requested version, it MUST return an\n{@link UnsupportedProtocolVersionError}.",
@@ -2722,7 +2722,7 @@
                 },
                 "progressToken": {
                     "$ref": "#/$defs/ProgressToken",
-                    "description": "If specified, the caller is requesting out-of-band progress notifications for this request (as represented by {@link ProgressNotificationnotifications/progress}). The value of this parameter is an opaque token that will be attached to any subsequent notifications. The receiver is not obligated to provide these notifications."
+                    "description": "If specified, the caller is requesting out-of-band progress notifications for this request (as represented by {@link ProgressNotification | notifications/progress}). The value of this parameter is an opaque token that will be attached to any subsequent notifications. The receiver is not obligated to provide these notifications."
                 }
             },
             "required": [
@@ -2814,7 +2814,7 @@
             "type": "object"
         },
         "ResourceLink": {
-            "description": "A resource that the server is capable of reading, included in a prompt or tool call result.\n\nNote: resource links returned by tools are not guaranteed to appear in the results of {@link ListResourcesRequestresources/list} requests.",
+            "description": "A resource that the server is capable of reading, included in a prompt or tool call result.\n\nNote: resource links returned by tools are not guaranteed to appear in the results of {@link ListResourcesRequest | resources/list} requests.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/MetaObject"
@@ -2868,7 +2868,7 @@
             "type": "object"
         },
         "ResourceListChangedNotification": {
-            "description": "An optional notification from the server to the client, informing it that the list of resources it can read from has changed. This is only delivered on a {@link SubscriptionsListenRequestsubscriptions/listen} stream when the client requested it via the `resourcesListChanged` filter field.",
+            "description": "An optional notification from the server to the client, informing it that the list of resources it can read from has changed. This is only delivered on a {@link SubscriptionsListenRequest | subscriptions/listen} stream when the client requested it via the `resourcesListChanged` filter field.",
             "properties": {
                 "jsonrpc": {
                     "const": "2.0",
@@ -2971,7 +2971,7 @@
             "type": "object"
         },
         "ResourceUpdatedNotification": {
-            "description": "A notification from the server to the client, informing it that a resource has changed and may need to be read again. This is only sent for resources the client opted in to via the `resourceSubscriptions` field of a {@link SubscriptionsListenRequestsubscriptions/listen} request.",
+            "description": "A notification from the server to the client, informing it that a resource has changed and may need to be read again. This is only sent for resources the client opted in to via the `resourceSubscriptions` field of a {@link SubscriptionsListenRequest | subscriptions/listen} request.",
             "properties": {
                 "jsonrpc": {
                     "const": "2.0",
@@ -3147,7 +3147,7 @@
                     "additionalProperties": {
                         "$ref": "#/$defs/JSONObject"
                     },
-                    "description": "Optional MCP extensions that the server supports. Keys are extension identifiers\n(e.g., \"io.modelcontextprotocol/tasks\"), and values are per-extension settings\nobjects. An empty object indicates support with no settings.\n\nKeys MUST follow the {@link MetaObject`_meta` key naming rules}, with a\nmandatory prefix.",
+                    "description": "Optional MCP extensions that the server supports. Keys are extension identifiers\n(e.g., \"io.modelcontextprotocol/tasks\"), and values are per-extension settings\nobjects. An empty object indicates support with no settings.\n\nKeys MUST follow the {@link MetaObject | `_meta` key naming rules}, with a\nmandatory prefix.",
                     "type": "object"
                 },
                 "logging": {
@@ -3306,32 +3306,32 @@
             "type": "object"
         },
         "SubscriptionFilter": {
-            "description": "The set of notification types a client may opt in to on a\n{@link SubscriptionsListenRequestsubscriptions/listen} request.\n\nEach notification type is **opt-in**; the server **MUST NOT** send\nnotification types the client has not explicitly requested here.",
+            "description": "The set of notification types a client may opt in to on a\n{@link SubscriptionsListenRequest | subscriptions/listen} request.\n\nEach notification type is **opt-in**; the server **MUST NOT** send\nnotification types the client has not explicitly requested here.",
             "properties": {
                 "promptsListChanged": {
-                    "description": "If true, receive {@link PromptListChangedNotificationnotifications/prompts/list_changed}.",
+                    "description": "If true, receive {@link PromptListChangedNotification | notifications/prompts/list_changed}.",
                     "type": "boolean"
                 },
                 "resourceSubscriptions": {
-                    "description": "Subscribe to {@link ResourceUpdatedNotificationnotifications/resources/updated} for these resource URIs.\nReplaces the former `resources/subscribe` RPC.",
+                    "description": "Subscribe to {@link ResourceUpdatedNotification | notifications/resources/updated} for these resource URIs.\nReplaces the former `resources/subscribe` RPC.",
                     "items": {
                         "type": "string"
                     },
                     "type": "array"
                 },
                 "resourcesListChanged": {
-                    "description": "If true, receive {@link ResourceListChangedNotificationnotifications/resources/list_changed}.",
+                    "description": "If true, receive {@link ResourceListChangedNotification | notifications/resources/list_changed}.",
                     "type": "boolean"
                 },
                 "toolsListChanged": {
-                    "description": "If true, receive {@link ToolListChangedNotificationnotifications/tools/list_changed}.",
+                    "description": "If true, receive {@link ToolListChangedNotification | notifications/tools/list_changed}.",
                     "type": "boolean"
                 }
             },
             "type": "object"
         },
         "SubscriptionsAcknowledgedNotification": {
-            "description": "Sent by the server to acknowledge that a\n{@link SubscriptionsListenRequestsubscriptions/listen} subscription has been\nestablished and to report which notification types it agreed to honor.\n\nThis notification MUST be the first message the server sends carrying the\nsubscription's ID in `io.modelcontextprotocol/subscriptionId`. The server MUST\nNOT send any notification on the subscription before acknowledging it. On\nstdio, where every subscription shares one channel, this ordering is defined\nper subscription ID and not per channel: messages belonging to other\nsubscriptions MAY be interleaved before it.",
+            "description": "Sent by the server to acknowledge that a\n{@link SubscriptionsListenRequest | subscriptions/listen} subscription has been\nestablished and to report which notification types it agreed to honor.\n\nThis notification MUST be the first message the server sends carrying the\nsubscription's ID in `io.modelcontextprotocol/subscriptionId`. The server MUST\nNOT send any notification on the subscription before acknowledging it. On\nstdio, where every subscription shares one channel, this ordering is defined\nper subscription ID and not per channel: messages belonging to other\nsubscriptions MAY be interleaved before it.",
             "properties": {
                 "jsonrpc": {
                     "const": "2.0",
@@ -3353,7 +3353,7 @@
             "type": "object"
         },
         "SubscriptionsAcknowledgedNotificationParams": {
-            "description": "Parameters for a {@link SubscriptionsAcknowledgedNotificationnotifications/subscriptions/acknowledged} notification.",
+            "description": "Parameters for a {@link SubscriptionsAcknowledgedNotification | notifications/subscriptions/acknowledged} notification.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/NotificationMetaObject"
@@ -3395,7 +3395,7 @@
             "type": "object"
         },
         "SubscriptionsListenRequestParams": {
-            "description": "Parameters for a {@link SubscriptionsListenRequestsubscriptions/listen} request.",
+            "description": "Parameters for a {@link SubscriptionsListenRequest | subscriptions/listen} request.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/RequestMetaObject"
@@ -3412,7 +3412,7 @@
             "type": "object"
         },
         "SubscriptionsListenResult": {
-            "description": "The response to a {@link SubscriptionsListenRequestsubscriptions/listen}\nrequest, signalling that the subscription has ended gracefully (for example,\nduring server shutdown). Because the listen stream is long-lived, this result\nis sent only when the server tears the subscription down; an abrupt transport\nclose carries no response. The result body is otherwise empty.",
+            "description": "The response to a {@link SubscriptionsListenRequest | subscriptions/listen}\nrequest, signalling that the subscription has ended gracefully (for example,\nduring server shutdown). Because the listen stream is long-lived, this result\nis sent only when the server tears the subscription down; an abrupt transport\nclose carries no response. The result body is otherwise empty.",
             "properties": {
                 "_meta": {
                     "$ref": "#/$defs/SubscriptionsListenResultMetaObject"
@@ -3446,7 +3446,7 @@
             "type": "object"
         },
         "SubscriptionsListenResultResponse": {
-            "description": "A successful response from the server for a {@link SubscriptionsListenRequestsubscriptions/listen}\nrequest, sent when the server tears the subscription down gracefully.",
+            "description": "A successful response from the server for a {@link SubscriptionsListenRequest | subscriptions/listen}\nrequest, sent when the server tears the subscription down gracefully.",
             "properties": {
                 "id": {
                     "$ref": "#/$defs/RequestId"
@@ -3735,7 +3735,7 @@
             "type": "object"
         },
         "ToolListChangedNotification": {
-            "description": "An optional notification from the server to the client, informing it that the list of tools it offers has changed. This is only delivered on a {@link SubscriptionsListenRequestsubscriptions/listen} stream when the client requested it via the `toolsListChanged` filter field.",
+            "description": "An optional notification from the server to the client, informing it that the list of tools it offers has changed. This is only delivered on a {@link SubscriptionsListenRequest | subscriptions/listen} stream when the client requested it via the `toolsListChanged` filter field.",
             "properties": {
                 "jsonrpc": {
                     "const": "2.0",

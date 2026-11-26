@@ -4,6 +4,7 @@ import { exec } from 'child_process';
 import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { promisify } from 'util';
+import { restoreDocLinks } from './doc-links';
 
 const execAsync = promisify(exec);
 
@@ -76,6 +77,8 @@ async function generateSchema(version: string, check: boolean = false): Promise<
         expectedSchema = expectedSchema.replace(/#\/definitions\//g, '#/$defs/');
       }
 
+      expectedSchema = restoreDocLinks(expectedSchema, readFileSync(schemaTs, 'utf-8'));
+
       // Compare
       if (existingSchema.trim() !== expectedSchema.trim()) {
         console.error(`  ✗ Schema ${version} is out of date!`);
@@ -102,6 +105,17 @@ async function generateSchema(version: string, check: boolean = false): Promise<
     // Apply transformations for non-legacy schemas
     if (!LEGACY_SCHEMAS.includes(version)) {
       applyJsonSchema202012Transformations(schemaJson);
+    }
+
+    try {
+      writeFileSync(
+        schemaJson,
+        restoreDocLinks(readFileSync(schemaJson, 'utf-8'), readFileSync(schemaTs, 'utf-8')),
+        'utf-8'
+      );
+    } catch (error) {
+      console.error(`Failed to restore doc links for ${version}`);
+      throw error;
     }
 
     console.log(`  ✓ Generated schema for ${version}`);
